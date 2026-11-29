@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>A HypeTrunk profile · Stove Software</title>
+  <meta name="description" content="Someone shared their HypeTrunk profile with you.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .app-icon { display: block; width: 88px; height: 88px; border-radius: 20px; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .steps { margin: 0; padding-left: 22px; color: var(--muted); }
+    .steps li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Stove Software</a>
+    <nav>
+      <a href="/hypetrunk/">HypeTrunk</a>
+      <a href="/hypetrunk/support/">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <img class="app-icon" src="/hypetrunk/icon.png" alt="HypeTrunk app icon" width="88" height="88">
+      <p class="eyebrow">HypeTrunk</p>
+      <h1>A collector shared their trunk with you.</h1>
+      <p class="lede">
+        HypeTrunk is a members-only community for collectors and resellers. Open this in the app to see
+        their trunk and follow them.
+      </p>
+      <div class="actions">
+        <a class="button" id="open" href="/hypetrunk/">Open in HypeTrunk</a>
+        <a class="button secondary" href="/hypetrunk/">Get HypeTrunk</a>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <h2>New to HypeTrunk?</h2>
+      <ol class="steps">
+        <li>Get the app (coming soon to iOS) and create your account.</li>
+        <li>Open the <strong>Scanner</strong> tab and scan their code again, or search for their @handle in Community.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>&copy; 2026 Stove Software LLC · <a href="/hypetrunk/terms/">Terms</a> · <a href="/hypetrunk/privacy/">Privacy</a> · <a href="/hypetrunk/support/">Support</a></p>
+  </footer>
+
+  <script>
+    // Profile codes (#73) are 8 characters from this alphabet. Anything else is ignored.
+    var code = (new URLSearchParams(location.search).get("c") || "").toUpperCase();
+    if (/^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/.test(code)) {
+      document.getElementById("open").href = "com.stovesoftwarellc.hypetrunk://u/" + code;
+    }
+  </script>
+</body>
+</html>
